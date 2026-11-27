@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
+<meta name="theme-color" content="#1A3A2D">
+<title>IELTS Writing Task 2 — типи есе: плани і квіз · IELTS for Ukrainians</title>
+<meta name="description" content="10 типів есе IELTS Writing Task 2: короткі плани і інтерактивний квіз. Визначте тип есе за темою.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1A3A2D; --bg2:#14301f; --card:#224a39; --card2:#2a5644;
+  --orange:#FF7A2E; --lime:#D9F45B; --cream:#F6F4ED; --muted:#b9c9bf;
+  --red:#ff6b6b; --line:rgba(246,244,237,.14);
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  color:var(--cream); background:var(--bg); min-height:100vh; line-height:1.5;
+  background-image:
+    radial-gradient(600px 400px at 85% -5%, rgba(217,244,91,.13), transparent 70%),
+    radial-gradient(500px 420px at -10% 35%, rgba(255,122,46,.13), transparent 70%),
+    radial-gradient(600px 500px at 110% 90%, rgba(217,244,91,.08), transparent 70%);
+  background-attachment:fixed;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:var(--lime)}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 40px}
+
+/* header */
+.top{display:flex;align-items:center;gap:12px;padding-top:max(6px,env(safe-area-inset-top))}
+.top img{width:46px;height:46px;border-radius:50%;border:2.5px solid var(--lime);object-fit:cover;flex:none}
+.top .who{font-size:13px;color:var(--muted);line-height:1.3}
+.top .who b{color:var(--cream);font-weight:700;display:block;font-size:14px}
+.eyebrow{margin-top:22px;color:var(--lime);font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(30px,8vw,52px);line-height:1.08;margin:8px 0 10px}
+h1 .o{color:var(--orange)}
+.lead{color:var(--muted);font-size:16px;max-width:620px}
+
+/* tabs */
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:6px;margin:22px -16px 0;padding:10px 16px;
+  background:rgba(26,58,45,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tab{flex:1;padding:13px 10px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font-weight:700;font-size:15px}
+.tab.on{background:var(--lime);color:var(--bg);border-color:var(--lime)}
+.view{display:none;padding-top:20px}
+.view.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* guide */
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.pill.op{background:var(--orange);color:#2a1406}
+.pill.no{background:rgba(246,244,237,.12);color:var(--cream);border:1px solid var(--line)}
+.groupT{font-family:"Playfair Display",serif;font-size:22px;margin:22px 0 10px}
+.groupT small{font-family:Inter,sans-serif;font-size:13px;color:var(--muted);font-weight:500;display:block}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+.tcard>button{width:100%;text-align:left;background:none;border:0;padding:15px 16px;display:flex;align-items:center;gap:12px}
+.num{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--bg);color:var(--lime);border:1.5px solid var(--lime)}
+.tname{flex:1;font-weight:700;font-size:16px;line-height:1.3}
+.tname span{display:block;font-weight:500;font-size:13px;color:var(--muted);margin-top:2px}
+.chev{flex:none;transition:transform .25s;color:var(--lime);font-size:20px}
+.tcard.open .chev{transform:rotate(90deg)}
+.tbody{display:none;padding:0 16px 16px}
+.tcard.open .tbody{display:block;animation:fade .3s ease}
+
+.plan{list-style:none;display:grid;gap:8px;margin-top:4px}
+.plan li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;background:rgba(0,0,0,.16);border-radius:12px;padding:10px 12px}
+.plan .pn{font-weight:800;font-size:12px;color:var(--bg);background:var(--lime);border-radius:8px;padding:3px 8px;margin-top:1px;white-space:nowrap}
+.plan .pn.c{background:var(--orange);color:#2a1406}
+.plan b{display:block;font-size:14.5px}
+.plan p{font-size:14px;color:var(--muted)}
+.sig{margin-top:12px;font-size:13.5px;color:var(--muted)}
+.sig code{font-family:inherit;display:inline-block;background:rgba(217,244,91,.12);color:var(--lime);padding:2px 8px;border-radius:7px;margin:3px 3px 0 0;font-size:13px}
+.tip{margin-top:10px;font-size:13.5px;border-left:3px solid var(--orange);padding:4px 0 4px 10px}
+.key{display:inline-block;width:18px;vertical-align:-3px}
+
+.cta-start{margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:15px 24px;font-weight:800;font-size:16px;background:var(--orange);color:#2a1406;box-shadow:0 8px 24px rgba(255,122,46,.28);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--cream);border:1.5px solid var(--line);box-shadow:none}
+.btn.lime{background:var(--lime);color:var(--bg);box-shadow:0 8px 24px rgba(217,244,91,.2)}
+.btn.block{width:100%}
+
+/* quiz */
+.qhead{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--muted);font-weight:600}
+.qhead .score{color:var(--lime)}
+.bar{height:8px;background:rgba(246,244,237,.1);border-radius:99px;margin:10px 0 16px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lime),var(--orange));border-radius:99px;transition:width .4s}
+.task{background:var(--cream);color:#18291f;border-radius:var(--r);padding:20px 18px;position:relative;box-shadow:0 14px 34px rgba(0,0,0,.25)}
+.task .lbl{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#4b6b5a;margin-bottom:8px}
+.task p{font-size:17px;line-height:1.55;font-weight:500}
+.task mark{background:transparent;padding:0 2px;border-radius:5px;transition:background .3s}
+.task.hint mark{background:var(--lime);box-shadow:0 0 0 2px var(--lime)}
+.tries{display:flex;gap:6px;align-items:center;margin:16px 0 8px;font-size:13.5px;color:var(--muted);font-weight:600}
+.tries i{width:12px;height:12px;border-radius:50%;background:var(--lime);display:inline-block;transition:.3s}
+.tries i.used{background:rgba(246,244,237,.18)}
+.msg{min-height:0;font-size:14.5px;border-radius:12px;padding:0 12px;max-height:0;overflow:hidden;transition:all .3s}
+.msg.show{padding:10px 12px;max-height:200px;margin-bottom:10px;background:rgba(255,107,107,.13);border:1px solid rgba(255,107,107,.35)}
+.qsub{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin:14px 0 8px;display:flex;align-items:center;gap:8px}
+.qsub.op{color:var(--orange)} .qsub.no{color:var(--muted)}
+.opts{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:620px){.opts{grid-template-columns:1fr 1fr}}
+.opt{text-align:left;border-radius:14px;border:1.5px solid var(--line);background:var(--card);padding:13px 14px;font-size:15px;font-weight:600;min-height:52px;display:flex;align-items:center;gap:10px;transition:background .2s,border-color .2s,transform .15s}
+.opt:active{transform:scale(.98)}
+@media(hover:hover){.opt:not(:disabled):hover{border-color:var(--lime)}}
+.opt .dot{flex:none;width:10px;height:10px;border-radius:50%}
+.opt.op .dot{background:var(--orange)} .opt.no .dot{background:rgba(246,244,237,.45)}
+.opt.wrong{border-color:var(--red);background:rgba(255,107,107,.1);color:#ffb3b3;text-decoration:line-through;animation:shake .35s}
+.opt.right{border-color:var(--lime);background:var(--lime);color:var(--bg)}
+.opt.right .dot{background:var(--bg)}
+.opt:disabled{cursor:default}
+.opts.done .opt:not(.right):not(.wrong){opacity:.4}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+.result{display:none;margin-top:18px;background:var(--card2);border:1.5px solid var(--lime);border-radius:var(--r);padding:18px 16px;animation:pop .4s cubic-bezier(.2,1.4,.4,1)}
+.result.fail{border-color:var(--orange)}
+.result.show{display:block}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.result h3{font-size:23px;line-height:1.2;margin-bottom:4px}
+.result .rt{font-size:14px;color:var(--muted);margin-bottom:12px}
+.result .rt b{color:var(--lime)}
+.next{margin-top:16px}
+
+/* final */
+.final{text-align:center;padding:10px 0}
+.ring{width:170px;height:170px;margin:6px auto 10px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:grid;place-items:center;font-family:"Playfair Display",serif;font-size:42px;font-weight:800}
+.ring .v small{display:block;font-family:Inter;font-size:13px;color:var(--muted);font-weight:600;margin-top:-30px}
+.final h2{font-size:28px;margin-bottom:6px}
+.weak{text-align:left;margin:18px 0;background:var(--card);border-radius:var(--r);padding:14px 16px;border:1px solid var(--line)}
+.weak h4{font-size:14px;margin-bottom:8px;color:var(--orange)}
+.weak li{margin-left:18px;font-size:14.5px;margin-bottom:4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
+
+/* telegram */
+.tg{margin-top:30px;display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.tg img{width:64px;height:64px;border-radius:50%;border:3px solid var(--lime);object-fit:cover;flex:none}
+.tg p{font-size:14px;color:var(--muted)}
+.tg b{color:var(--cream);font-size:15.5px;display:block;margin-bottom:2px}
+.tg a.btn{margin-top:10px;padding:11px 18px;font-size:14.5px;text-decoration:none}
+footer{margin-top:26px;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.7}
+footer b{color:var(--cream)}
+
+/* confetti */
+.conf{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.conf i{position:absolute;width:9px;height:14px;border-radius:2px;top:-20px;animation:fall 1.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <img src="olena.jpg" alt="Olena Kurilets">
+    <div class="who"><b>Olena Kurilets</b>ESL Tutor · CELTA, CAE, IELTS · @ielts_ukrainians</div>
+  </header>
+
+  <div class="eyebrow">IELTS Writing · Task 2</div>
+  <h1>10 типів есе: <span class="o">план</span> і квіз</h1>
+  <p class="lead">Спершу перегляньте короткий план кожного типу. Потім перевірте себе: я даю тему з екзамену, ви визначаєте тип есе. Головне питання — <b style="color:var(--orange)">чи потрібен ваш opinion?</b></p>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab on" data-v="guide" role="tab">📋 Плани</button>
+    <button class="tab" data-v="quiz" role="tab">🎯 Квіз</button>
+  </nav>
+
+  <!-- GUIDE -->
+  <section class="view on" id="guide">
+    <div class="legend">
+      <span class="pill op">● opinion потрібен</span>
+      <span class="pill no">● no opinion — нейтрально</span>
+    </div>
+    <div id="guideList"></div>
+    <div class="cta-start"><button class="btn block" data-go="quiz">Перевірити себе в квізі →</button></div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="view" id="quiz">
+    <div id="quizBox"></div>
+  </section>
+
+  <div class="tg">
+    <img src="olena.jpg" alt="">
+    <div>
+      <b>Більше прикладів — у Telegram</b>
+      <p>Розбираємо есе детально і відпрацьовуємо на практиці.</p>
+      <a class="btn lime" href="https://t.me/ielts_ukrainians" target="_blank" rel="noopener">Відкрити Telegram ↗</a>
+    </div>
+  </div>
+
+  <footer>
+    <b>Olena Kurilets</b> · ESL Tutor · CELTA, CAE, BEC Higher, IELTS<br>
+    @english_rrs · @ielts_ukrainians · <a href="https://englishkurilets.com" target="_blank" rel="noopener">englishkurilets.com</a>
+  </footer>
+</div>
+
+<script>
+/* ===== ТИПИ ЕСЕ ===== */
+const TYPES = {
+  agree:{n:"Agree / Disagree", ua:"Погоджуєтесь чи ні", op:true,
+    sig:["To what extent do you agree or disagree?","Do you agree or disagree?"],
+    plan:[["Intro","Перефразуйте тему + чітка позиція: agree / disagree / partly."],
+          ["Body 1","Причина 1 на підтримку вашої позиції + приклад."],
+          ["Body 2","Причина 2 + приклад (або визнайте іншу сторону і поясніть, чому вона слабша)."],
+          ["Conclusion","Повторіть позицію іншими словами. Нових ідей — не додаємо."]],
+    tip:"Позиція однакова від вступу до висновку — не «пливіть»."},
+  posneg:{n:"Positive / Negative development", ua:"Зміна позитивна чи негативна", op:true,
+    sig:["Is this a positive or negative development?","Is this a positive or negative trend?"],
+    plan:[["Intro","Перефразуйте тренд + ваша оцінка: positive / negative."],
+          ["Body 1","Головна причина, чому це positive (або negative) + приклад."],
+          ["Body 2","Друга причина або інша сторона — і чому ваша оцінка переважає."],
+          ["Conclusion","Повторіть оцінку."]],
+    tip:"Це той самий opinion, тільки оцінюємо зміну, а не твердження."},
+  both_op:{n:"Discuss both views + opinion", ua:"Два погляди, а потім ваш", op:true,
+    sig:["Discuss both these views and give your own opinion.","Discuss both views and give your opinion."],
+    plan:[["Intro","Перефразуйте обидва погляди + коротко ваш opinion."],
+          ["Body 1","Погляд A: чому деякі люди так думають + приклад."],
+          ["Body 2","Погляд B + чому ви погоджуєтесь саме з ним."],
+          ["Conclusion","Підсумок обох поглядів + ваш opinion ще раз."]],
+    tip:"Пропустили свій opinion — втратили бали за Task Response."},
+  outweigh:{n:"Advantages outweigh disadvantages?", ua:"Що переважає", op:true,
+    sig:["Do the advantages outweigh the disadvantages?","Do the advantages of this outweigh the disadvantages?"],
+    plan:[["Intro","Перефразуйте тему + що переважає (advantages чи disadvantages)."],
+          ["Body 1","Слабша сторона: визнайте 1–2 пункти."],
+          ["Body 2","Сильніша сторона: детально + приклад. Тут ваша позиція."],
+          ["Conclusion","Повторіть, що переважає і чому."]],
+    tip:"Не просто «плюси і мінуси» — треба зважити і обрати."},
+  probsol_op:{n:"Problem / Solution + opinion", ua:"Проблема, рішення і ваш погляд", op:true,
+    sig:["What do you think is the best solution?","Who do you think should be responsible?","What do you think…?"],
+    plan:[["Intro","Перефразуйте проблему + коротко, яке рішення найкраще на вашу думку."],
+          ["Body 1","Проблеми або причини + приклад."],
+          ["Body 2","Рішення, і яке з них найкраще (ваш opinion) + чому."],
+          ["Conclusion","Підсумок + ваш погляд ще раз."]],
+    tip:"Шукайте «do you think» — це сигнал, що потрібна ваша думка."},
+  two:{n:"Two-part question", ua:"Два питання в одному", op:true,
+    sig:["Why…? What…?","Why do people…? Should…?","Два різні питання"],
+    plan:[["Intro","Перефразуйте тему + коротка відповідь на обидва питання."],
+          ["Body 1","Відповідь на питання 1 + пояснення і приклад."],
+          ["Body 2","Відповідь на питання 2 + пояснення і приклад."],
+          ["Conclusion","Обидві відповіді ще раз, коротко."]],
+    tip:"Дві відповіді — і обидві ваші. Одне питання пропустили — Task Response падає."},
+  both:{n:"Discuss both views", ua:"Два погляди, і все", op:false,
+    sig:["Discuss both these views."],
+    plan:[["Intro","Перефразуйте тему: є два погляди."],
+          ["Body 1","Погляд A + аргументи і приклад."],
+          ["Body 2","Погляд B + аргументи і приклад."],
+          ["Conclusion","Нейтральний підсумок обох поглядів."]],
+    tip:"Рідкісний варіант. Якщо в кінці немає «give your opinion» — пишіть нейтрально."},
+  advdis:{n:"Advantages & Disadvantages", ua:"Переваги й недоліки", op:false,
+    sig:["What are the advantages and disadvantages?","Discuss the advantages and disadvantages."],
+    plan:[["Intro","Перефразуйте тему + «має і переваги, і недоліки»."],
+          ["Body 1","Advantages: 2 переваги + приклад."],
+          ["Body 2","Disadvantages: 2 недоліки + приклад."],
+          ["Conclusion","Нейтральний підсумок, без вибору сторони."]],
+    tip:"Не плутайте з «outweigh» — тут обирати не треба."},
+  probsol:{n:"Problem & Solution", ua:"Проблема й рішення", op:false,
+    sig:["What problems does this cause? What solutions can you suggest?","How can they be solved?"],
+    plan:[["Intro","Перефразуйте ситуацію + «спричиняє проблеми, але є рішення»."],
+          ["Body 1","Problems: 1–2 проблеми + наслідки."],
+          ["Body 2","Solutions: рішення до кожної проблеми."],
+          ["Conclusion","Підсумок проблем і рішень."]],
+    tip:"Кожне рішення має відповідати проблемі з Body 1."},
+  cause:{n:"Causes & Effects", ua:"Причини й наслідки", op:false,
+    sig:["What are the causes? What are the effects?","Why is this happening? What effects…?"],
+    plan:[["Intro","Перефразуйте явище + «має кілька причин і наслідків»."],
+          ["Body 1","Causes: 2 причини + пояснення."],
+          ["Body 2","Effects: 2 наслідки + приклад."],
+          ["Conclusion","Підсумок причин і наслідків."]],
+    tip:"«Why is this happening?» = причини, а не ваша оцінка."}
+};
+const ORDER_OP=["agree","posneg","both_op","outweigh","probsol_op","two"];
+const ORDER_NO=["both","advdis","probsol","cause"];
+
+/* ===== ТЕМИ КВІЗУ ===== */
+const Q=[
+ {t:"agree",q:"Some people believe that university education should be free for all students. To what extent do you agree or disagree?",s:"To what extent do you agree or disagree?"},
+ {t:"agree",q:"Online learning is now as effective as learning in a classroom. Do you agree or disagree?",s:"Do you agree or disagree?"},
+ {t:"agree",q:"Governments should spend more money on public transport than on building new roads. To what extent do you agree or disagree?",s:"To what extent do you agree or disagree?"},
+ {t:"posneg",q:"In many countries, more and more young adults are choosing to live alone rather than with their families. Is this a positive or negative development?",s:"Is this a positive or negative development?"},
+ {t:"posneg",q:"Nowadays many people work from home instead of going to an office every day. Is this a positive or negative development?",s:"Is this a positive or negative development?"},
+ {t:"both_op",q:"Some people think that children should start learning a foreign language at primary school, while others believe they should wait until secondary school. Discuss both these views and give your own opinion.",s:"Discuss both these views and give your own opinion."},
+ {t:"both_op",q:"Some say that the best way to reduce crime is to give longer prison sentences. Others believe there are better ways to reduce crime. Discuss both views and give your opinion.",s:"Discuss both views and give your opinion."},
+ {t:"both_op",q:"Some people prefer to spend their money on experiences such as travel, while others prefer to buy things. Discuss both these views and give your own opinion.",s:"Discuss both these views and give your own opinion."},
+ {t:"both",q:"Some people think that museums and art galleries should be free for everyone, while others believe visitors should pay an entrance fee. Discuss both these views.",s:"Discuss both these views."},
+ {t:"advdis",q:"Many young people now take a gap year between finishing school and starting university. What are the advantages and disadvantages of this?",s:"What are the advantages and disadvantages of this?"},
+ {t:"advdis",q:"Nowadays, many people do their shopping online rather than in stores. Discuss the advantages and disadvantages of this trend.",s:"Discuss the advantages and disadvantages of this trend."},
+ {t:"outweigh",q:"The number of tourists visiting historic cities is growing quickly. Do the advantages of this outweigh the disadvantages?",s:"Do the advantages of this outweigh the disadvantages?"},
+ {t:"outweigh",q:"Many companies now use artificial intelligence instead of human staff to answer customer questions. Do the advantages outweigh the disadvantages?",s:"Do the advantages outweigh the disadvantages?"},
+ {t:"probsol",q:"In many cities, traffic congestion is getting worse every year. What problems does this cause? What solutions can you suggest?",s:"What problems does this cause? What solutions can you suggest?"},
+ {t:"probsol",q:"Many young people find it difficult to buy their own home. What problems does this cause, and how can they be solved?",s:"What problems does this cause, and how can they be solved?"},
+ {t:"cause",q:"The number of overweight children is increasing in many countries. What are the causes of this? What effects does it have on society?",s:"What are the causes of this? What effects does it have on society?"},
+ {t:"cause",q:"Fewer and fewer people read printed newspapers today. Why is this happening? What effects might this have?",s:"Why is this happening? What effects might this have?"},
+ {t:"probsol_op",q:"Plastic waste in the oceans is a serious global issue. What problems does it cause? What do you think is the best solution?",s:"What do you think is the best solution?"},
+ {t:"probsol_op",q:"Many elderly people today feel lonely and isolated. What problems does this cause? Who do you think should be responsible for helping them?",s:"Who do you think should be responsible for helping them?"},
+ {t:"two",q:"Many adults decide to learn a foreign language. Why do they want to do this? What is the best way to learn a new language?",s:"Why do they want to do this? What is the best way to learn a new language?"},
+ {t:"two",q:"Social media influencers have become very popular. Why do so many people follow them? Should influencers be responsible for the products they advertise?",s:"Why do so many people follow them? Should influencers be responsible for the products they advertise?"},
+ {t:"two",q:"Some people change their career several times during their lives. Why do people do this? What skills do they need to succeed in a new job?",s:"Why do people do this? What skills do they need to succeed in a new job?"},
+ {t:"agree",q:"Schools should teach children how to manage money rather than focusing only on academic subjects. To what extent do you agree or disagree?",s:"To what extent do you agree or disagree?"},
+ {t:"agree",q:"It is more important for governments to protect the environment than to support economic growth. Do you agree or disagree?",s:"Do you agree or disagree?"},
+ {t:"agree",q:"Famous sports stars are paid far too much money compared with doctors and teachers. To what extent do you agree or disagree?",s:"To what extent do you agree or disagree?"},
+ {t:"posneg",q:"In many countries, people are getting married and having children later in life than in the past. Is this a positive or negative development?",s:"Is this a positive or negative development?"},
+ {t:"posneg",q:"English is becoming the main language of international business and science. Is this a positive or negative development?",s:"Is this a positive or negative development?"},
+ {t:"posneg",q:"Today, many children spend more time playing computer games than playing outside. Is this a positive or negative trend?",s:"Is this a positive or negative trend?"},
+ {t:"both_op",q:"Some people believe that it is better to work for a large company, while others prefer working for a small business. Discuss both these views and give your own opinion.",s:"Discuss both these views and give your own opinion."},
+ {t:"both_op",q:"Some think that zoos are cruel and should be closed. Others believe that zoos play an important role in protecting wild animals. Discuss both views and give your opinion.",s:"Discuss both views and give your opinion."},
+ {t:"both",q:"Some people believe that children should be given homework every day, while others think homework is unnecessary. Discuss both these views.",s:"Discuss both these views."},
+ {t:"advdis",q:"More and more people are choosing to live in big cities rather than in the countryside. What are the advantages and disadvantages of living in a big city?",s:"What are the advantages and disadvantages of living in a big city?"},
+ {t:"advdis",q:"Some parents let their children use smartphones from a very young age. Discuss the advantages and disadvantages of this.",s:"Discuss the advantages and disadvantages of this."},
+ {t:"outweigh",q:"Many students now study abroad for their university degree. Do the advantages of this outweigh the disadvantages?",s:"Do the advantages of this outweigh the disadvantages?"},
+ {t:"outweigh",q:"In some countries, shops and supermarkets are open 24 hours a day. Do the advantages of this outweigh the disadvantages?",s:"Do the advantages of this outweigh the disadvantages?"},
+ {t:"probsol",q:"In many countries, young people are leaving rural areas to find work in cities. What problems does this cause? What can be done to solve them?",s:"What problems does this cause? What can be done to solve them?"},
+ {t:"probsol",q:"Many students find it hard to concentrate in class because of their phones. What problems does this cause? What measures can be taken to deal with this?",s:"What problems does this cause? What measures can be taken to deal with this?"},
+ {t:"cause",q:"In many countries, more and more people are suffering from stress at work. What are the causes of this? What are the effects on individuals and society?",s:"What are the causes of this? What are the effects on individuals and society?"},
+ {t:"cause",q:"Many endangered animal species are disappearing from the world. Why is this happening? What effects does this have on the environment?",s:"Why is this happening? What effects does this have on the environment?"},
+ {t:"probsol_op",q:"In many cities, there is not enough affordable housing for young people. What problems does this create? What do you think governments should do?",s:"What do you think governments should do?"},
+ {t:"probsol_op",q:"Food waste is a growing problem in many developed countries. What problems does it cause? Which solution do you think is the most effective?",s:"Which solution do you think is the most effective?"},
+ {t:"two",q:"Many people today prefer to watch films at home rather than in the cinema. Why is this? Will cinemas still exist in the future?",s:"Why is this? Will cinemas still exist in the future?"},
+ {t:"two",q:"Volunteering is becoming popular among young people. What are the reasons for this? How can more people be encouraged to volunteer?",s:"What are the reasons for this? How can more people be encouraged to volunteer?"}
+];
+
+/* ===== ГАЙД ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function planHTML(id){
+  const T=TYPES[id];
+  return `<ul class="plan">${T.plan.map((p,i)=>`<li><span class="pn ${i===T.plan.length-1?'c':''}">${p[0]}</span><div><p>${p[1]}</p></div></li>`).join("")}</ul>
+  <div class="sig">Сигнал у завданні: ${T.sig.map(s=>`<code>${esc(s)}</code>`).join("")}</div>
+  <div class="tip">🔑 ${T.tip}</div>`;
+}
+function guide(){
+  let n=0, h="";
+  const block=(title,sub,ids)=>{
+    h+=`<h2 class="groupT">${title}<small>${sub}</small></h2>`;
+    ids.forEach(id=>{n++;const T=TYPES[id];
+      h+=`<div class="tcard"><button aria-expanded="false"><span class="num">${n}</span><span class="tname">${T.n}<span>${T.ua} · <b style="color:${T.op?'var(--orange)':'var(--muted)'}">${T.op?'opinion':'no opinion'}</b></span></span><span class="chev">›</span></button><div class="tbody">${planHTML(id)}</div></div>`;});
+  };
+  block("Opinion потрібен","6 типів — ваша позиція обов’язкова",ORDER_OP);
+  block("No opinion","4 типи — пишемо нейтрально",ORDER_NO);
+  $("#guideList").innerHTML=h;
+  document.querySelectorAll(".tcard>button").forEach(b=>b.onclick=()=>{
+    const c=b.parentElement;c.classList.toggle("open");b.setAttribute("aria-expanded",c.classList.contains("open"));});
+}
+
+/* ===== ВКЛАДКИ ===== */
+function show(v){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.v===v));
+  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id===v));
+  if(v==="quiz"&&!state) startQuiz();
+  window.scrollTo({top:document.querySelector(".tabs").offsetTop-2,behavior:"smooth"});
+}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>show(t.dataset.v));
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
+
+/* ===== КВІЗ ===== */
+let state=null;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;}
+function pickQuestions(){
+  // усі теми в одному раунді, випадковий порядок; той самий тип не йде двічі поспіль
+  for(let attempt=0;attempt<200;attempt++){
+    const pool=shuffle(Q),out=[];
+    while(pool.length){
+      const last=out.length?out[out.length-1].t:null;
+      const k=pool.findIndex(q=>q.t!==last);
+      if(k<0)break;
+      out.push(pool.splice(k,1)[0]);
+    }
+    if(out.length===Q.length)return out;
+  }
+  return shuffle(Q);
+}
+function startQuiz(){state={qs:pickQuestions(),i:0,score:0,miss:{}};render();}
+function render(){
+  const s=state,q=s.qs[s.i];s.tries=3;s.done=false;
+  const qText=esc(q.q).replace(esc(q.s),`<mark>${esc(q.s)}</mark>`);
+  const opt=id=>`<button class="opt ${TYPES[id].op?'op':'no'}" data-id="${id}"><span class="dot"></span>${TYPES[id].n}</button>`;
+  $("#quizBox").innerHTML=`
+   <div class="qhead"><span>Тема ${s.i+1} з ${s.qs.length}</span><span class="score">✓ ${s.score}</span></div>
+   <div class="bar"><i style="width:${s.i/s.qs.length*100}%"></i></div>
+   <div class="task" id="task"><div class="lbl">Writing Task 2 · тема</div><p>${qText}</p></div>
+   <div class="tries" id="tries">Спроби: <i></i><i></i><i></i></div>
+   <div class="msg" id="msg"></div>
+   <div id="optsWrap">
+     <div class="qsub op">● Opinion потрібен</div><div class="opts">${ORDER_OP.map(opt).join("")}</div>
+     <div class="qsub no">● No opinion</div><div class="opts">${ORDER_NO.map(opt).join("")}</div>
+   </div>
+   <div class="result" id="res"></div>`;
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(b));
+}
+function answer(b){
+  const s=state,q=s.qs[s.i];if(s.done||b.disabled)return;
+  const id=b.dataset.id,T=TYPES[q.t];
+  if(id===q.t){b.classList.add("right");finish(true);return;}
+  b.classList.add("wrong");b.disabled=true;s.tries--;
+  const dots=document.querySelectorAll("#tries i");for(let k=0;k<3-s.tries;k++)dots[k].classList.add("used");
+  const msg=$("#msg");
+  if(s.tries===2){$("#task").classList.add("hint");msg.innerHTML=`Не зовсім 🙂 Подивіться на підсвічене питання в кінці теми — воно підказує тип. Ще <b>2 спроби</b>.`;}
+  else if(s.tries===1){msg.innerHTML=`Підказка: тут ${T.op?'<b style="color:var(--orange)">opinion потрібен</b>':'<b>opinion НЕ потрібен</b> — пишемо нейтрально'}. Остання спроба!`;}
+  else{finish(false);return;}
+  msg.classList.add("show");
+}
+function finish(ok){
+  const s=state,q=s.qs[s.i],T=TYPES[q.t];s.done=true;
+  document.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(o.dataset.id===q.t)o.classList.add("right");});
+  document.querySelectorAll(".opts").forEach(o=>o.classList.add("done"));
+  $("#task").classList.add("hint");$("#msg").classList.remove("show");
+  if(ok){s.score++;confetti();}else s.miss[q.t]=(s.miss[q.t]||0)+1;
+  const used=3-s.tries;
+  const r=$("#res");r.className="result show"+(ok?"":" fail");
+  r.innerHTML=`<h3>${ok?(used===0?"Чудово! З першої спроби 🎉":"Правильно! ✓"):"Нічого страшного — запам’ятаймо"}</h3>
+   <div class="rt">Це <b>${T.n}</b> · ${T.op?'<span style="color:var(--orange);font-weight:700">opinion потрібен</span>':'no opinion'}. Ось план:</div>
+   ${planHTML(q.t)}
+   <div class="next"><button class="btn block" id="nextBtn">${s.i+1<s.qs.length?"Наступна тема →":"Побачити результат →"}</button></div>`;
+  $("#nextBtn").onclick=()=>{s.i++;s.i<s.qs.length?render():final();window.scrollTo({top:$(".tabs").offsetTop-2,behavior:"smooth"});};
+  setTimeout(()=>r.scrollIntoView({behavior:"smooth",block:"start"}),150);
+}
+function final(){
+  const s=state,n=s.qs.length,p=s.score/n,C=2*Math.PI*72;
+  const title=p>=.9?"Ви готові до Task 2! 🔥":p>=.7?"Дуже добре!":p>=.5?"Непогано — ще трохи практики":"Перегляньте плани і спробуйте ще раз";
+  const miss=Object.keys(s.miss);
+  $("#quizBox").innerHTML=`<div class="final">
+    <div class="ring"><svg width="170" height="170"><circle cx="85" cy="85" r="72" fill="none" stroke="rgba(246,244,237,.12)" stroke-width="14"/>
+      <circle id="arc" cx="85" cy="85" r="72" fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" style="transition:stroke-dashoffset 1.2s ease"/>
+      <defs><linearGradient id="g"><stop offset="0" stop-color="#D9F45B"/><stop offset="1" stop-color="#FF7A2E"/></linearGradient></defs></svg>
+      <div class="v">${s.score}/${n}</div></div>
+    <h2>${title}</h2>
+    <p style="color:var(--muted)">Правильно визначено ${s.score} з ${n} тем.</p>
+    ${miss.length?`<div class="weak"><h4>Варто повторити:</h4><ul>${miss.map(t=>`<li>${TYPES[t].n} <span style="color:var(--muted)">— ${TYPES[t].ua}</span></li>`).join("")}</ul></div>`:""}
+    <div class="row"><button class="btn" id="again">Ще раз — новий порядок</button><button class="btn ghost" data-go2="guide">Переглянути плани</button></div>
+  </div>`;
+  requestAnimationFrame(()=>setTimeout(()=>$("#arc").style.strokeDashoffset=C*(1-p),60));
+  if(p>=.7)confetti(60);
+  $("#again").onclick=()=>{startQuiz();};
+  document.querySelector("[data-go2]").onclick=()=>show("guide");
+}
+function confetti(k=26){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const box=document.createElement("div");box.className="conf";
+  const cols=["#D9F45B","#FF7A2E","#F6F4ED"];
+  for(let i=0;i<k;i++){const e=document.createElement("i");e.style.left=Math.random()*100+"vw";e.style.background=cols[i%3];
+    e.style.animationDelay=Math.random()*.3+"s";e.style.animationDuration=1+Math.random()*.8+"s";box.appendChild(e);}
+  document.body.appendChild(box);setTimeout(()=>box.remove(),2200);
+}
+guide();
+</script>
+</body>
+</html>
